@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Cảnh Đẹp Ngoạn Mục Nhất Thế Giới | Tạp Chí Du Lịch Kỳ Quan</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif nghệ thuật) & Plus Jakarta Sans (Sans-serif hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cấu hình Tailwind mở rộ!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Cảnh Đẹp Ngoạn Mục Nhất Thế Giới | Tạp Chí Du Lịch Kỳ Quan</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif nghệ thuật) & Plus Jakarta Sans (Sans-serif hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    ng bảng màu & font chữ sang trọng -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        gold: {
+                            DEFAULT: '#C59B27',
+                            light: '#D9B44A',
+                            dark: '#9E7A19',
+                        },
+                        ocean: {
+                            DEFAULT: '#1E3A5F',
+                            light: '#2C5282',
+                            dark: '#132640',
+                        },
+                        slateNight: '#0F172A',
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 50px -15px rgba(30, 58, 95, 0.12)',
+                        'editorial-dark': '0 20px 50px -15px rgba(0, 0, 0, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS tinh chỉnh hiệu ứng tạp chí, thanh cuộn & animation -->
+    <style>
+        /* Ngăn chặn cuộn ngang trên mọi thiết bị */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        /* Hiệu ứng xuất hiện mượt mà khi cuộn trang */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hiệu ứng phóng to nhẹ nhàng cho ảnh tạp chí */
+        .editorial-img-wrap img {
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .editorial-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Đường gạch chân nghệ thuật khi hover liên kết */
+        .nav-link-underline {
+            position: relative;
+        }
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1.5px;
+            bottom: -4px;
+            left: 0;
+            background-color: #C59B27;
+            transition: width 0.3s ease;
+        }
+        .nav-link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Tùy chỉnh thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(197, 155, 39, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(197, 155, 39, 0.8);
+        }
+
+        /* ==================== HỆ THỐNG HIỆU ỨNG CHUYỂN TRANG (PAGE TRANSITIONS) ==================== */
+        
+        /* 1. Rèm chuyển cảnh Biên tập (Editorial Curtain Wipe) */
+        .page-curtain-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            transform: translateX(-105%);
+            transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .page-curtain-layer.curtain-enter {
+            transform: translateX(0%);
+        }
+        .page-curtain-layer.curtain-exit {
+            transform: translateX(105%);
+        }
+        .page-curtain-layer.curtain-instant-reset {
+            transition: none !important;
+            transform: translateX(-105%) !important;
+        }
+
+        /* 2. Chế độ Trình chiếu Từng Trang (Full-Page Presentation Mode) */
+        body.presentation-active {
+            overflow: hidden !important;
+            height: 100vh;
+        }
+
+        #presentation-stage {
+            perspective: 1600px;
+        }
+
+        .presentation-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            will-change: transform, opacity;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, visibility 0.85s;
+        }
+
+        .presentation-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 10;
+            transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+        }
+
+        /* Kiểu chuyển trang A: Màn kéo Biên tập (Editorial Wipe / Slide) */
+        [data-transition-style="curtain"] .presentation-slide.is-prev {
+            opacity: 0;
+            transform: translate3d(-6%, 0, 0);
+        }
+        [data-transition-style="curtain"] .presentation-slide.is-next {
+            opacity: 0;
+            transform: translate3d(6%, 0, 0);
+        }
+
+        /* Kiểu chuyển trang B: Thu phóng Điện ảnh (Cinematic Ken Burns & Zoom) */
+        [data-transition-style="zoom"] .presentation-slide.is-prev {
+            opacity: 0;
+            transform: scale(0.92);
+        }
+        [data-transition-style="zoom"] .presentation-slide.is-next {
+            opacity: 0;
+            transform: scale(1.1);
+        }
+        [data-transition-style="zoom"] .presentation-slide.is-active .ken-burns-bg {
+            animation: kenBurnsSlow 18s ease-out forwards;
+        }
+
+        @keyframes kenBurnsSlow {
+            0% { transform: scale(1.02) translate3d(0, 0, 0); }
+            100% { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+        }
+
+        /* Kiểu chuyển trang C: Lật trang Tạp chí 3D (3D Editorial Flip/Slide) */
+        [data-transition-style="flip3d"] .presentation-slide.is-prev {
+            opacity: 0;
+            transform-origin: left center;
+            transform: translate3d(-12%, 0, -140px) rotateY(16deg);
+        }
+        [data-transition-style="flip3d"] .presentation-slide.is-next {
+            opacity: 0;
+            transform-origin: right center;
+            transform: translate3d(12%, 0, -140px) rotateY(-16deg);
+        }
+
+        /* Hiệu ứng xuất hiện phân lớp (Staggered Choreography) bên trong từng trang trình chiếu */
+        .slide-stagger {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .presentation-slide.is-active .slide-stagger {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .presentation-slide.is-active .stagger-1 { transition-delay: 0.12s; }
+        .presentation-slide.is-active .stagger-2 { transition-delay: 0.24s; }
+        .presentation-slide.is-active .stagger-3 { transition-delay: 0.36s; }
+        .presentation-slide.is-active .stagger-4 { transition-delay: 0.48s; }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 dark:bg-slateNight dark:text-slate-100 font-sans antialiased transition-colors duration-500 selection:bg-gold selection:text-white">
+
+    <!-- ==================== THANH TIẾN TRÌNH ĐỌC & RÈM CHUYỂN CẢNH ==================== -->
+    <div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-ocean via-gold to-gold-light z-50 transition-all duration-150" style="width: 0%"></div>
+
+    <!-- Lớp Rèm Chuyển Cảnh Biên Tập (Editorial Curtain Overlay) -->
+    <div id="curtain-primary" class="page-curtain-layer bg-ocean-dark flex items-center justify-center">
+        <div class="text-center text-white px-6">
+            <span id="curtain-subtitle" class="block text-xs uppercase tracking-[0.35em] text-gold-light mb-3 font-semibold">Chương Tiếp Theo</span>
+            <div id="curtain-number" class="font-serif text-6xl sm:text-8xl font-bold text-gold tracking-wider">01 / 05</div>
+            <p id="curtain-title" class="font-serif italic text-xl sm:text-2xl text-stone-200 mt-3">Vịnh Hạ Long</p>
+        </div>
+    </div>
+    <div id="curtain-accent" class="page-curtain-layer bg-gold" style="transition-delay: 0.06s; z-index: 59;"></div>
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-cream/90 dark:bg-slateNight/90 backdrop-blur-md border-b border-stone-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo thương hiệu -->
+                <a href="#top" data-nav-page="0" class="editorial-jump-link flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center bg-ocean text-gold group-hover:bg-gold group-hover:text-white transition-colors duration-300 shadow-sm">
+                        <!-- Biểu tượng la bàn tinh xảo -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="12" cy="12" r="9" />
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.2" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold tracking-[0.18em] text-sm sm:text-base text-ocean dark:text-white uppercase">Kỳ Quan Thế Giới</span>
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-gold font-medium hidden sm:block">Editorial Travel Edition</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng nhanh (Desktop) -->
+                <nav class="hidden xl:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300">
+                    <a href="#place-1" data-nav-page="1" class="editorial-jump-link nav-link-underline hover:text-ocean dark:hover:text-gold transition-colors">01. Hạ Long</a>
+                    <a href="#place-2" data-nav-page="2" class="editorial-jump-link nav-link-underline hover:text-ocean dark:hover:text-gold transition-colors">02. Santorini</a>
+                    <a href="#place-3" data-nav-page="3" class="editorial-jump-link nav-link-underline hover:text-ocean dark:hover:text-gold transition-colors">03. Tromsø</a>
+                    <a href="#place-4" data-nav-page="4" class="editorial-jump-link nav-link-underline hover:text-ocean dark:hover:text-gold transition-colors">04. Hồ Bled</a>
+                    <a href="#place-5" data-nav-page="5" class="editorial-jump-link nav-link-underline hover:text-ocean dark:hover:text-gold transition-colors">05. Uyuni</a>
+                    <a href="#comparison" data-nav-page="6" class="editorial-jump-link nav-link-underline text-ocean dark:text-gold-light">Tổng Kết</a>
+                </nav>
+
+                <!-- Các nút chức năng bên phải -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Nút chuyển đổi Chế độ Tạp chí Cuộn / Trình chiếu Từng Trang -->
+                    <button id="mode-toggle-btn" type="button" aria-label="Chuyển đổi chế độ trình chiếu từng trang"
+                        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-gold/60 bg-gold/10 hover:bg-gold hover:text-slate-950 text-xs font-semibold text-ocean dark:text-gold-light transition-all shadow-sm">
+                        <svg id="mode-icon-slides" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M9 9l6 3-6 3V9z" fill="currentColor" fill-opacity="0.2" />
+                        </svg>
+                        <span id="mode-toggle-label">Trình chiếu trang</span>
+                    </button>
+
+                    <!-- Nút mở Hành trình yêu thích -->
+                    <button id="open-favorites-btn" type="button" aria-label="Mở danh sách hành trình yêu thích"
+                        class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-stone-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:border-gold dark:hover:border-gold text-xs sm:text-sm font-medium text-ocean dark:text-slate-100 transition-all shadow-sm">
+                        <svg class="w-4 h-4 text-gold fill-gold/20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                        </svg>
+                        <span class="hidden md:inline">Yêu thích</span>
+                        <span id="favorites-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-white text-[11px] font-bold">0</span>
+                    </button>
+
+                    <!-- Nút chuyển đổi giao diện Sáng / Tối -->
+                    <button id="theme-toggle-btn" type="button" aria-label="Chuyển đổi giao diện Sáng/Tối"
+                        class="p-2.5 rounded-full border border-stone-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:border-gold dark:hover:border-gold text-ocean dark:text-gold transition-all shadow-sm">
+                        <!-- Icon Mặt trời (hiện ở Dark Mode) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                        <!-- Icon Mặt trăng (hiện ở Light Mode) -->
+                        <svg id="moon-icon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+
+                    <!-- Nút Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng"
+                        class="xl:hidden p-2.5 rounded-full border border-stone-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-ocean dark:text-slate-100 hover:border-gold transition-all">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu thả xuống trên thiết bị di động -->
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-stone-200 dark:border-slate-800 bg-cream/95 dark:bg-slateNight/95 backdrop-blur-lg px-6 py-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-semibold uppercase tracking-widest">
+                <a href="#place-1" data-nav-page="1" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/70 text-ocean dark:text-slate-200">01. Vịnh Hạ Long</a>
+                <a href="#place-2" data-nav-page="2" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/70 text-ocean dark:text-slate-200">02. Santorini</a>
+                <a href="#place-3" data-nav-page="3" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/70 text-ocean dark:text-slate-200">03. Tromsø</a>
+                <a href="#place-4" data-nav-page="4" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/70 text-ocean dark:text-slate-200">04. Hồ Bled</a>
+                <a href="#place-5" data-nav-page="5" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-stone-200/70 dark:border-slate-700/70 text-ocean dark:text-slate-200">05. Salar de Uyuni</a>
+                <a href="#comparison" data-nav-page="6" class="editorial-jump-link mobile-nav-link p-3 rounded-xl bg-gold/15 border border-gold/40 text-gold-dark dark:text-gold-light">Tổng Kết</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CHẾ ĐỘ 1: TẠP CHÍ CUỘN (EDITORIAL SCROLL MODE) ==================== -->
+    <div id="scroll-mode-wrapper">
+        <!-- 2. HERO SECTION TOÀN MÀN HÌNH -->
+        <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+            <!-- Nền ảnh phong cảnh hùng vĩ + Fallback SVG nghệ thuật -->
+            <div class="absolute inset-0 z-0 bg-ocean-dark">
+                <!-- SVG minh họa dãy núi hoàng hôn làm lớp nền dự phòng vĩnh cửu -->
+                <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="heroFallbackGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#132640" />
+                            <stop offset="55%" stop-color="#1E3A5F" />
+                            <stop offset="100%" stop-color="#C59B27" stop-opacity="0.45" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#heroFallbackGrad)" />
+                    <path d="M0 680 L280 420 L540 610 L860 320 L1180 560 L1440 380 L1600 500 L1600 900 L0 900 Z" fill="#0F172A" opacity="0.65" />
+                    <path d="M0 750 L360 540 L720 710 L1100 470 L1600 690 L1600 900 L0 900 Z" fill="#090E1A" opacity="0.85" />
+                </svg>
+
+                <!-- Ảnh phong cảnh độ phân giải cao từ Unsplash -->
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85"
+                     alt="Khung cảnh núi non kỳ vĩ lúc bình minh"
+                     onerror="this.style.display='none'"
+                     class="relative z-10 w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" />
+                
+                <!-- Lớp phủ Overlay sang trọng đảm bảo độ tương phản chữ hoàn hảo -->
+                <div class="absolute inset-0 z-20 bg-gradient-to-b from-slate-950/70 via-ocean-dark/55 to-slate-950/85"></div>
+            </div>
+
+            <!-- Nội dung chính Hero -->
+            <div class="relative z-30 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/50 bg-slate-950/40 backdrop-blur-md mb-8">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                    <span class="text-xs uppercase tracking-[0.28em] text-gold-light font-semibold">Ấn Phẩm Đặc Biệt • Tuyển Tập Di Sản Thiên Nhiên</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.12] tracking-tight mb-6 drop-shadow-sm">
+                    5 Cảnh Đẹp <span class="italic font-normal text-gold-light">Ngoạn Mục</span><br class="hidden sm:inline" /> Nhất Thế Giới
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-stone-200/95 font-light leading-relaxed mb-10">
+                    Hành trình đánh thức mọi giác quan qua năm tuyệt tác địa chất vĩ đại nhất hành tinh — nơi mặt nước ngọc bích, vũ điệu cực quang phương Bắc và gương trời vô tận hòa làm một.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#place-1" data-nav-page="1"
+                       class="editorial-jump-link w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold hover:bg-gold-light text-slate-950 font-semibold text-sm uppercase tracking-[0.16em] transition-all duration-300 shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5">
+                        <span>Khám phá từng trang</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </a>
+                    <button id="hero-start-presentation-btn" type="button"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-white/40 hover:border-gold bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-medium text-sm uppercase tracking-[0.16em] transition-all duration-300">
+                        <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" fill-opacity="0.3" />
+                        </svg>
+                        <span>Chế độ Trình chiếu Điện ảnh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chỉ báo cuộn xuống tinh tế -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 hidden sm:flex flex-col items-center gap-2 text-white/70">
+                <span class="text-[10px] uppercase tracking-[0.3em]">Cuộn hoặc chuyển trang</span>
+                <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- LỜI MỞ ĐẦU TẠP CHÍ -->
+        <section id="editorial-intro" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200/80 dark:border-slate-800/80">
+            <div class="max-w-4xl mx-auto text-center reveal-section">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-4">Thư Ngỏ Từ Ban Biên Tập</p>
+                <h2 class="font-serif text-2xl sm:text-4xl italic text-ocean dark:text-slate-100 leading-snug mb-6">
+                    “Thế giới là một cuốn sách tuyệt mỹ, và những kiệt tác thiên nhiên dưới đây chính là những trang viết lộng lẫy nhất mà tạo hóa dành tặng cho nhân loại.”
+                </h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto mb-6"></div>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                    Từ vịnh biển di sản tại Á Đông, những mái vòm trắng Địa Trung Hải đến dải cực quang Bắc Cực, hồ ngọc lục bảo giữa dãy Alps và cánh đồng muối Nam Mỹ — hãy trải nghiệm từng chương theo cách của riêng bạn.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. DANH SÁCH 5 CẢNH ĐẸP (BỐ CỤC XEN KẼ TRÁI - PHẢI) -->
+        <main id="destinations-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-24 sm:space-y-36">
+            <!-- Nội dung 5 địa điểm sẽ được render tự động từ dữ liệu chuẩn biên tập bằng JavaScript -->
+        </main>
+
+        <!-- 4. BẢNG TỔNG HỢP & SO SÁNH NHANH -->
+        <section id="comparison" class="py-20 sm:py-28 bg-stone-100/80 dark:bg-slate-900/70 border-t border-stone-200 dark:border-slate-800 transition-colors duration-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-section">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold block mb-3">Góc Nhìn Tổng Quan</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ocean dark:text-white">
+                            Bảng So Sánh <span class="italic font-normal text-gold">5 Kỳ Quan</span>
+                        </h2>
+                    </div>
+
+                    <!-- Bộ lọc châu lục tương tác -->
+                    <div class="flex flex-wrap items-center gap-2" id="continent-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-ocean text-white dark:bg-gold dark:text-slate-950 transition-all">Tất cả (5)</button>
+                        <button data-filter="Châu Á" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-stone-200 dark:border-slate-700 hover:border-gold transition-all">Châu Á</button>
+                        <button data-filter="Châu Âu" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-stone-200 dark:border-slate-700 hover:border-gold transition-all">Châu Âu</button>
+                        <button data-filter="Châu Mỹ" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-stone-200 dark:border-slate-700 hover:border-gold transition-all">Châu Mỹ</button>
+                    </div>
+                </div>
+
+                <!-- Khung bảng responsive -->
+                <div class="bg-white dark:bg-slateNight rounded-3xl shadow-editorial dark:shadow-editorial-dark border border-stone-200/90 dark:border-slate-800 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[760px]">
+                            <thead>
+                                <tr class="border-b border-stone-200 dark:border-slate-800 bg-ocean/5 dark:bg-slate-800/60 text-[11px] uppercase tracking-[0.18em] text-ocean dark:text-gold-light font-bold">
+                                    <th class="py-5 px-6">Kỳ Quan & Quốc Gia</th>
+                                    <th class="py-5 px-5">Châu Lục</th>
+                                    <th class="py-5 px-5">Thời Điểm Đẹp Nhất</th>
+                                    <th class="py-5 px-5">Trải Nghiệm Nổi Bật</th>
+                                    <th class="py-5 px-5">Mức Độ Khám Phá</th>
+                                    <th class="py-5 px-6 text-right">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparison-tbody" class="divide-y divide-stone-200/70 dark:divide-slate-800 text-sm">
+                                <!-- Các hàng dữ liệu so sánh được render từ JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FOOTER TINH TẾ -->
+        <footer class="bg-ocean-dark text-stone-300 pt-20 pb-12 border-t border-gold/25">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                    <!-- Cột 1: Thương hiệu -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                                </svg>
+                            </div>
+                            <span class="font-serif font-bold tracking-[0.2em] text-base text-white uppercase">Kỳ Quan Thế Giới</span>
+                        </div>
+                        <p class="text-sm text-stone-400 leading-relaxed max-w-md">
+                            Tạp chí trực tuyến tôn vinh vẻ đẹp nguyên sơ của Trái Đất, truyền cảm hứng dịch chuyển bền vững và lưu giữ những khoảnh khắc kỳ diệu nhất của thiên nhiên.
+                        </p>
+                    </div>
+
+                    <!-- Cột 2: Mục lục 5 kỳ quan -->
+                    <div class="md:col-span-4 space-y-3">
+                        <h3 class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Mục Lục Kỳ Quan</h3>
+                        <ul class="space-y-2 text-sm text-stone-300">
+                            <li><a href="#place-1" data-nav-page="1" class="editorial-jump-link hover:text-gold transition-colors">01. Vịnh Hạ Long, Việt Nam</a></li>
+                            <li><a href="#place-2" data-nav-page="2" class="editorial-jump-link hover:text-gold transition-colors">02. Đảo Santorini, Hy Lạp</a></li>
+                            <li><a href="#place-3" data-nav-page="3" class="editorial-jump-link hover:text-gold transition-colors">03. Cực quang Tromsø, Na Uy</a></li>
+                            <li><a href="#place-4" data-nav-page="4" class="editorial-jump-link hover:text-gold transition-colors">04. Dãy Alps & Hồ Bled, Slovenia</a></li>
+                            <li><a href="#place-5" data-nav-page="5" class="editorial-jump-link hover:text-gold transition-colors">05. Cánh đồng muối Salar de Uyuni, Bolivia</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 3: Hành động nhanh -->
+                    <div class="md:col-span-3 flex flex-col justify-between items-start md:items-end space-y-6">
+                        <div class="md:text-right">
+                            <h3 class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">Trải Nghiệm Cá Nhân</h3>
+                            <p class="text-xs text-stone-400">Lưu danh sách điểm đến để xuất lịch trình của riêng bạn.</p>
+                        </div>
+                        <button id="scroll-top-btn" type="button"
+                            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-gold/50 hover:bg-gold hover:text-slate-950 text-gold-light text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300">
+                            <span>Lên đầu trang</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+                    <p>© 2026 Tạp Chí Du Lịch Kỳ Quan Thế Giới. Bảo lưu mọi quyền.</p>
+                    <p class="italic font-serif text-stone-300">“Đi để thấy mình nhỏ bé trước sự vĩ đại của tự nhiên.”</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== CHẾ ĐỘ 2: TRÌNH CHIẾU TỪNG TRANG (CINEMATIC PRESENTATION MODE) ==================== -->
+    <section id="presentation-mode-wrapper" data-transition-style="curtain" class="hidden fixed inset-0 z-30 pt-20 bg-cream dark:bg-slateNight overflow-hidden select-none">
+        <!-- Sân khấu chứa các Slide toàn màn hình -->
+        <div id="presentation-stage" class="relative w-full h-full">
+            <!-- Các trang Slide (00: Bìa, 01-05: 5 Kỳ Quan, 06: Tổng kết) được render bằng JS -->
+        </div>
+
+        <!-- Thanh chấm điều hướng dọc bên phải (Dot Pagination) -->
+        <aside aria-label="Điều hướng trang trình chiếu" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-3">
+            <div id="presentation-dots" class="flex flex-col items-end gap-2.5">
+                <!-- Các chấm điều hướng render tự động -->
+            </div>
+        </aside>
+
+        <!-- Thanh điều khiển nổi phía dưới (Chọn hiệu ứng + Bộ đếm trang + Trang trước / Trang sau) -->
+        <div class="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-8 z-40 pointer-events-none">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+                
+                <!-- Bộ chọn kiểu hiệu ứng chuyển trang trực tiếp -->
+                <div class="pointer-events-auto inline-flex items-center gap-1 p-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-stone-200 dark:border-slate-700 shadow-lg">
+                    <span class="hidden sm:inline-block px-3 text-[10px] uppercase tracking-[0.18em] text-slate-400 font-bold">Hiệu ứng:</span>
+                    <button type="button" data-style="curtain" class="transition-style-btn active px-3 py-1.5 rounded-full text-[11px] font-semibold bg-ocean text-white dark:bg-gold dark:text-slate-950 transition-all">Màn kéo</button>
+                    <button type="button" data-style="zoom" class="transition-style-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-gold transition-all">Thu phóng</button>
+                    <button type="button" data-style="flip3d" class="transition-style-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-gold transition-all">Lật 3D</button>
+                </div>
+
+                <!-- Bộ đếm số trang & Nút Trang trước / Trang sau -->
+                <div class="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-stone-200 dark:border-slate-700 shadow-lg">
+                    <button id="prev-slide-btn" type="button" aria-label="Trang trước"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-gold/15 text-xs font-semibold text-ocean dark:text-slate-100 disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span class="hidden sm:inline">Trang trước</span>
+                    </button>
+
+                    <!-- Bộ đếm số trang động kiểu tạp chí -->
+                    <div class="flex items-baseline gap-1.5 px-3 border-x border-stone-200 dark:border-slate-700 font-serif">
+                        <span id="slide-counter-current" class="text-lg sm:text-xl font-bold text-gold transition-transform duration-300">00</span>
+                        <span class="text-xs text-slate-400">/</span>
+                        <span id="slide-counter-total" class="text-xs font-semibold text-slate-500 dark:text-slate-400">06</span>
+                    </div>
+
+                    <button id="next-slide-btn" type="button" aria-label="Trang sau"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ocean dark:bg-gold text-white dark:text-slate-950 hover:opacity-90 text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none transition-all">
+                        <span class="hidden sm:inline">Trang sau</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MODAL CHI TIẾT & CẨM NANG DU LỊCH ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Nền mờ Backdrop -->
+        <div id="detail-modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Hộp nội dung Modal -->
+        <div class="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cream dark:bg-slateNight border border-stone-200 dark:border-slate-700 shadow-2xl transition-all">
+            <!-- Nút đóng Modal -->
+            <button id="close-detail-modal" type="button" aria-label="Đóng cửa sổ chi tiết"
+                class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-slate-950/70 hover:bg-gold text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Nội dung động của Modal -->
+            <div id="detail-modal-content" class="clear-both -mt-14">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. NGĂN KÉO HÀNH TRÌNH YÊU THÍCH (FAVORITES DRAWER) ==================== -->
+    <div id="favorites-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Hành trình yêu thích của bạn">
+        <!-- Nền mờ -->
+        <div id="favorites-backdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Panel trượt từ bên phải -->
+        <div class="fixed inset-y-0 right-0 z-10 w-full max-w-md bg-cream dark:bg-slateNight border-l border-stone-200 dark:border-slate-800 shadow-2xl flex flex-col">
+            <!-- Header ngăn kéo -->
+            <div class="p-6 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-bold block">Bộ Sưu Tập Cá Nhân</span>
+                    <h3 class="font-serif text-2xl font-bold text-ocean dark:text-white">Hành Trình Yêu Thích</h3>
+                </div>
+                <button id="close-favorites-btn" type="button" aria-label="Đóng danh sách yêu thích"
+                    class="p-2.5 rounded-full border border-stone-300 dark:border-slate-700 hover:border-gold text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Danh sách địa điểm đã lưu -->
+            <div id="favorites-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Render động bằng JS -->
+            </div>
+
+            <!-- Footer ngăn kéo với nút sao chép lịch trình -->
+            <div id="favorites-footer" class="p-6 border-t border-stone-200 dark:border-slate-800 bg-stone-100/70 dark:bg-slate-900/80 space-y-3 hidden">
+                <button id="copy-itinerary-btn" type="button"
+                    class="w-full py-3.5 px-5 rounded-full bg-ocean hover:bg-ocean-light dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 font-semibold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-all shadow-md">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Sao chép tóm tắt hành trình</span>
+                </button>
+                <button id="clear-favorites-btn" type="button"
+                    class="w-full py-2.5 px-4 rounded-full text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors">
+                    Xóa toàn bộ danh sách
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 8. THÔNG BÁO TOAST TINH TẾ ==================== -->
+    <div id="toast-container" class="fixed bottom-20 sm:bottom-24 right-6 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ DỮ LIỆU & HỆ THỐNG CHUYỂN TRANG ==================== -->
+    <script>
+        /**
+         * Dữ liệu biên tập chi tiết của 5 cảnh đẹp nhất thế giới
+         * 01. Vịnh Hạ Long (Việt Nam), 02. Santorini (Hy Lạp), 03. Cực quang Tromsø (Na Uy),
+         * 04. Dãy Alps & Hồ Bled (Slovenia), 05. Salar de Uyuni (Bolivia)
+         */
+        const DESTINATIONS = [
+            {
+                id: 'ha-long',
+                number: '01',
+                name: 'Vịnh Hạ Long',
+                country: 'Việt Nam',
+                continent: 'Châu Á',
+                coordinates: "20°54'B 107°12'Đ",
+                bestTime: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11',
+                shortBestTime: 'Tháng 3 – 5 & 9 – 11',
+                highlightBadge: 'Di Sản Thiên Nhiên Thế Giới UNESCO',
+                signatureExp: 'Ngủ đêm trên du thuyền gỗ & chèo kayak xuyên hang động',
+                difficulty: 'Dễ dàng • Phù hợp mọi lứa tuổi',
+                imageUrl: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=85',
+                summary: 'Nằm ở vùng biển Đông Bắc Việt Nam, Vịnh Hạ Long là một bức tranh thủy mặc khổng lồ với hơn 1.600 hòn đảo đá vôi kỳ vĩ phủ thảm thực vật xanh mướt vươn lên từ làn nước ngọc bích tĩnh lặng.',
+                editorialStory: 'Trải qua hơn 500 triệu năm kiến tạo địa chất, sóng biển và gió trời đã điêu khắc nên những vòm hang động kỳ ảo, những bãi cát trắng ẩn mình sau vách núi dựng đứng. Khi bình minh ló rạng qua màn sương bạc bảng lảng, từng cánh buồm nâu lướt nhẹ giữa mênh mông sóng nước tạo nên một khung cảnh siêu thực khiến bất kỳ lữ khách nào cũng phải lặng người.',
+                highlights: [
+                    'Đón bình minh trên boong du thuyền giữa vùng lõi vịnh tĩnh lặng',
+                    'Chèo thuyền kayak khám phá Hang Luồn và các hồ nước kín giữa lòng núi đá',
+                    'Chinh phục đỉnh đảo Ti Tốp để thu trọn toàn cảnh vịnh 360 độ vào tầm mắt',
+                    'Thăm làng chài cổ Cửa Vạn và trải nghiệm nhịp sống ngư dân bản địa'
+                ],
+                climate: 'Khí hậu nhiệt đới gió mùa ôn hòa. Mùa thu (tháng 9 – 11) trời trong xanh, nắng vàng dịu nhẹ và mặt biển êm ả nhất trong năm.',
+                travelTips: 'Nên chọn hành trình du thuyền 2 ngày 1 đêm hoặc 3 ngày 2 đêm mở rộng sang Vịnh Bái Tử Long hoặc Lan Hạ để tận hưởng không gian riêng tư, tránh sự đông đúc ở khu vực trung tâm.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="hlGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#E6D5B8"/>
+                                <stop offset="48%" stop-color="#2C6E7F"/>
+                                <stop offset="100%" stop-color="#133B46"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="540" fill="url(#hlGrad)"/>
+                        <circle cx="580" cy="140" r="46" fill="#FFF6E0" opacity="0.8"/>
+                        <path d="M90 310 L140 160 L195 190 L235 310 Z" fill="#183A37"/>
+                        <path d="M270 310 L325 120 L385 150 L430 310 Z" fill="#1F4E49"/>
+                        <path d="M510 310 L565 185 L635 215 L675 310 Z" fill="#153230"/>
+                        <rect y="310" width="800" height="230" fill="#174D57" opacity="0.65"/>
+                    </svg>`
+            },
+            {
+                id: 'santorini',
+                number: '02',
+                name: 'Đảo Santorini',
+                country: 'Hy Lạp',
+                continent: 'Châu Âu',
+                coordinates: "36°23'B 25°27'Đ",
+                bestTime: 'Tháng 4 – Tháng 6 & Tháng 9 – Tháng 10',
+                shortBestTime: 'Tháng 4 – 6 & 9 – 10',
+                highlightBadge: 'Viên Ngọc Trắng Trên Miệng Núi Lửa Aegean',
+                signatureExp: 'Ngắm hoàng hôn tại làng Oia & du ngoạn thuyền buồm Caldera',
+                difficulty: 'Dễ dàng • Nghỉ dưỡng sang trọng',
+                imageUrl: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=85',
+                summary: 'Tọa lạc cheo leo trên vách đá caldera dựng đứng nhìn ra biển Aegean xanh thẳm, Santorini quyến rũ thế giới bằng những ngôi nhà vôi trắng tinh khôi và mái vòm xanh coban.',
+                editorialStory: 'Ra đời sau một vụ phun trào núi lửa cổ đại cách đây hơn 3.600 năm, Santorini sở hữu địa hình vách đá dựng đứng ngoạn mục ôm lấy lòng chảo biển xanh thẫm. Khi chiều tà, ánh nắng vàng mật ong phủ lên từng bậc thang trắng muốt của làng Oia và Fira, biến nơi đây thành sân khấu hoàng hôn lãng mạn bậc nhất Địa Trung Hải.',
+                highlights: [
+                    'Chiêm ngưỡng khoảnh khắc mặt trời lặn xuống biển Aegean từ pháo đài cổ Oia',
+                    'Đi bộ dọc con đường ven vách đá dài 10 km nối liền Fira, Imerovigli và Oia',
+                    'Du ngoạn bằng du thuyền Catamaran qua suối nước nóng núi lửa và Bãi biển Đỏ',
+                    'Thưởng thức rượu vang trắng Assyrtiko trứ danh trồng trên đất tro núi lửa'
+                ],
+                climate: 'Khí hậu Địa Trung Hải đầy nắng ấm. Tháng 5 và tháng 9 có thời tiết êm dịu nhất (24–27°C), nắng vàng rực rỡ nhưng không quá oi bức.',
+                travelTips: 'Hãy thức dậy thật sớm lúc 6h30 sáng để tản bộ qua những con hẻm nhỏ ở Oia khi ánh bình minh dịu dàng chiếu rọi và không gian hoàn toàn tĩnh lặng.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="santoSea" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#87CEEB"/>
+                                <stop offset="45%" stop-color="#1E3A5F"/>
+                                <stop offset="100%" stop-color="#0F233C"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="540" fill="url(#santoSea)"/>
+                        <path d="M0 240 L340 240 L420 540 L0 540 Z" fill="#FAF8F5"/>
+                        <path d="M160 240 A55 55 0 0 1 270 240 Z" fill="#1D4ED8"/>
+                        <rect x="208" y="170" width="14" height="16" fill="#C59B27"/>
+                    </svg>`
+            },
+            {
+                id: 'tromso',
+                number: '03',
+                name: 'Cực Quang Tromsø',
+                country: 'Na Uy',
+                continent: 'Châu Âu',
+                coordinates: "69°38'B 18°57'Đ",
+                bestTime: 'Tháng 9 – Tháng 3 (Mùa săn Bắc Cực Quang)',
+                shortBestTime: 'Tháng 9 – Tháng 3',
+                highlightBadge: 'Thủ Phủ Bắc Cực & Vũ Điệu Ánh Sáng Trời',
+                signatureExp: 'Săn cực quang trên vịnh hẹp Fjord & xe trượt tuyết chó Husky',
+                difficulty: 'Trung bình • Khí hậu Bắc Cực',
+                imageUrl: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1400&q=85',
+                summary: 'Nằm cách Vòng Bắc Cực 350 km về phía bắc, thành phố đảo Tromsø là sân khấu tự nhiên vĩ đại nhất để chiêm ngưỡng dải lụa cực quang xanh ngọc bích nhảy múa trên nền trời sao.',
+                editorialStory: 'Giữa những vịnh hẹp fjord sâu thẳm và dãy núi tuyết Lyngen Alps hùng vĩ, bầu trời đêm mùa đông ở Tromsø bừng sáng bởi hiện tượng Aurora Borealis huyền ảo. Những dải ánh sáng xanh lục, tím hồng uốn lượn mềm mại như dải lụa thần thoại phản chiếu xuống mặt biển Na Uy tĩnh lặng tạo nên trải nghiệm siêu nhiên khó quên.',
+                highlights: [
+                    'Đi cáp treo Fjellheisen lên đỉnh Storsteinen ngắm toàn cảnh Tromsø rực sáng trong đêm cực quang',
+                    'Du ngoạn vịnh hẹp Kvaløya và đảo Sommarøy với những bãi cát trắng Bắc Cực',
+                    'Trải nghiệm lái xe trượt tuyết chó Husky băng qua thung lũng tuyết trắng',
+                    'Chiêm ngưỡng kiến trúc Nhà thờ Bắc Cực (Arctic Cathedral) lấy cảm hứng từ núi băng'
+                ],
+                climate: 'Nhờ dòng hải lưu ấm Gulf Stream, mùa đông ở Tromsø ôn hòa hơn nhiều vùng cùng vĩ độ (khoảng -4°C đến 0°C), rất thuận lợi cho các hoạt động săn cực quang ban đêm.',
+                travelTips: 'Nên lưu trú ít nhất 3–4 đêm và chọn các tour săn cực quang bằng xe chuyên dụng để dễ dàng di chuyển tới những vùng trời quang mây nhất.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="auroraSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#070F1E"/>
+                                <stop offset="65%" stop-color="#132640"/>
+                                <stop offset="100%" stop-color="#1E3A5F"/>
+                            </linearGradient>
+                            <linearGradient id="auroraRibbon" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#10B981" stop-opacity="0.1"/>
+                                <stop offset="50%" stop-color="#34D399" stop-opacity="0.75"/>
+                                <stop offset="100%" stop-color="#818CF8" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="540" fill="url(#auroraSky)"/>
+                        <path d="M0 190 Q220 70 430 180 T800 110 L800 260 Q560 190 360 280 T0 240 Z" fill="url(#auroraRibbon)"/>
+                        <path d="M0 410 L190 250 L360 390 L560 220 L800 410 L800 540 L0 540 Z" fill="#0B1324"/>
+                    </svg>`
+            },
+            {
+                id: 'bled',
+                number: '04',
+                name: 'Dãy Alps & Hồ Bled',
+                country: 'Slovenia',
+                continent: 'Châu Âu',
+                coordinates: "46°21'B 14°05'Đ",
+                bestTime: 'Tháng 5 – Tháng 10 (Mùa hè & Thu lá vàng)',
+                shortBestTime: 'Tháng 5 – Tháng 10',
+                highlightBadge: 'Viên Ngọc Cổ Tích Giữa Dãy Julian Alps',
+                signatureExp: 'Chèo thuyền gỗ Pletna ra đảo nhỏ & ngắm bình minh đồi Ojstrica',
+                difficulty: 'Dễ dàng • Thư thái & thơ mộng',
+                imageUrl: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1400&q=85',
+                summary: 'Nép mình dưới chân dãy Julian Alps hùng vĩ, Hồ Bled hiện lên như một bức họa cổ tích với làn nước xanh ngọc lục bảo ôm trọn hòn đảo nhỏ có ngôi nhà thờ cổ kính và lâu đài trên vách đá.',
+                editorialStory: 'Được hình thành từ sự rút lui của sông băng Bohinj cổ đại, Hồ Bled sở hữu vẻ đẹp thanh bình hiếm có ở trung tâm châu Âu. Giữa lòng hồ tĩnh lặng là hòn đảo tự nhiên duy nhất của Slovenia với tháp chuông nhà thờ Đức Mẹ Lên Trời vươn cao, phía sau là những đỉnh núi đá vôi Julian Alps tuyết phủ soi bóng xuống mặt nước phẳng lặng như gương.',
+                highlights: [
+                    'Leo bộ 20 phút lên mỏm đá Ojstrica để thu trọn toàn cảnh Hồ Bled lúc bình minh',
+                    'Ngồi thuyền gỗ truyền thống Pletna do người chèo đò địa phương đưa ra đảo Bled',
+                    'Tham quan Lâu đài Bled 1.000 năm tuổi tọa lạc trên vách đá cao 130 mét',
+                    'Thưởng thức bánh kem Bled (Kremšnita) trứ danh bên ban công nhìn ra mặt hồ'
+                ],
+                climate: 'Khí hậu ôn hòa vùng núi Alps. Mùa thu (tháng 9 – 10) rừng cây ven hồ chuyển sang sắc vàng cam rực rỡ trong khi mặt hồ vẫn giữ màu xanh ngọc bích.',
+                travelTips: 'Hãy dạo bộ trọn vẹn cung đường ven hồ dài 6 km vào buổi sáng sớm, sau đó kết hợp ghé thăm hẻm núi Vintgar Gorge cách đó chỉ 4 km.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="bledSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2C5282"/>
+                                <stop offset="55%" stop-color="#90CDF4"/>
+                                <stop offset="100%" stop-color="#E2E8F0"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="310" fill="url(#bledSky)"/>
+                        <path d="M0 310 L170 130 L340 270 L530 100 L720 260 L800 220 L800 310 Z" fill="#4A5568"/>
+                        <rect y="310" width="800" height="230" fill="#1D6F72"/>
+                        <ellipse cx="380" cy="395" rx="95" ry="28" fill="#276749"/>
+                        <polygon points="374,385 380,335 386,385" fill="#FAF8F5"/>
+                    </svg>`
+            },
+            {
+                id: 'uyuni',
+                number: '05',
+                name: 'Cánh Đồng Muối Salar de Uyuni',
+                country: 'Bolivia',
+                continent: 'Châu Mỹ',
+                coordinates: "20°08'N 67°29'T",
+                bestTime: 'Tháng 12 – Tháng 4 (Mùa mưa tạo gương trời)',
+                shortBestTime: 'Tháng 12 – Tháng 4',
+                highlightBadge: 'Tấm Gương Phản Chiếu Lớn Nhất Hành Tinh',
+                signatureExp: 'Dạo bước giữa chân trời vô tận & ngắm dải Ngân Hà phản chiếu',
+                difficulty: 'Trung bình • Độ cao 3.656m',
+                imageUrl: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1400&q=85',
+                summary: 'Trải rộng hơn 10.500 km² trên cao nguyên Altiplano ở độ cao 3.656 mét, Salar de Uyuni là cánh đồng muối lớn nhất thế giới, nơi ranh giới giữa bầu trời và mặt đất hoàn toàn biến mất.',
+                editorialStory: 'Được hình thành từ những hồ nước tiền sử bốc hơi hàng chục nghìn năm trước, Salar de Uyuni được bao phủ bởi lớp vỏ muối trắng tinh khiết dày tới vài mét. Mỗi khi những cơn mưa mùa hạ phủ một lớp nước mỏng lên bề mặt, cả vùng đất rộng lớn hóa thành chiếc gương soi khổng lồ phản chiếu từng áng mây trôi ban ngày và hàng triệu vì sao lấp lánh khi đêm xuống.',
+                highlights: [
+                    'Chiêm ngưỡng hiệu ứng gương trời vô cực lúc bình minh và hoàng hôn',
+                    'Ghé thăm đảo xương rồng khổng lồ Incahuasi mọc giữa biển muối trắng',
+                    'Trải nghiệm nghỉ dưỡng độc đáo tại khách sạn xây hoàn toàn bằng gạch muối',
+                    'Săn ảnh dải Ngân Hà phản chiếu dưới chân vào những đêm không trăng'
+                ],
+                climate: 'Khí hậu bán khô hạn vùng núi cao. Ban ngày nắng rực rỡ nhưng nhiệt độ giảm sâu về đêm (có thể xuống dưới 0°C). Bức xạ tia UV rất mạnh.',
+                travelTips: 'Hãy đến La Paz hoặc Uyuni trước 1–2 ngày để cơ thể thích nghi với độ cao trên 3.600m. Luôn mang theo kính râm chống tia UV, kem dưỡng ẩm và áo ấm nhiều lớp.',
+                fallbackSvg: `
+                    <svg viewBox="0 0 800 540" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="uyuniGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E3A5F"/>
+                                <stop offset="50%" stop-color="#8ECAE6"/>
+                                <stop offset="50.5%" stop-color="#A8DADC"/>
+                                <stop offset="100%" stop-color="#1E3A5F"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="540" fill="url(#uyuniGrad)"/>
+                        <ellipse cx="260" cy="140" rx="110" ry="26" fill="#FFFFFF" opacity="0.7"/>
+                        <ellipse cx="260" cy="400" rx="110" ry="26" fill="#FFFFFF" opacity="0.45"/>
+                        <line x1="0" y1="270" x2="800" y2="270" stroke="#FFFFFF" stroke-width="1" opacity="0.6"/>
+                    </svg>`
+            }
+        ];
+
+        // ==================== QUẢN LÝ TRẠNG THÁI ỨNG DỤNG & CHUYỂN TRANG ====================
+        let favorites = [];
+        let isPresentationMode = false;
+        let currentSlideIndex = 0; // 0: Bìa Hero, 1..5: 5 Kỳ quan, 6: Tổng kết
+        let isTransitioning = false;
+        const TOTAL_SLIDES = DESTINATIONS.length + 2; // 7 trang (00 -> 06)
+
+        /**
+         * Đọc danh sách yêu thích từ localStorage một cách an toàn
+         */
+        function loadFavorites() {
+            try {
+                const saved = localStorage.getItem('ky_quan_favorites');
+                favorites = saved ? JSON.parse(saved) : [];
+                if (!Array.isArray(favorites)) favorites = [];
+            } catch (error) {
+                console.warn('Không thể truy cập localStorage:', error);
+                favorites = [];
+            }
+        }
+
+        /**
+         * Lưu danh sách yêu thích vào localStorage
+         */
+        function saveFavorites() {
+            try {
+                localStorage.setItem('ky_quan_favorites', JSON.stringify(favorites));
+            } catch (error) {
+                console.warn('Không thể lưu vào localStorage:', error);
+            }
+            updateFavoritesUI();
+        }
+
+        /**
+         * Hiển thị thông báo Toast sang trọng (thay thế hoàn toàn alert())
+         */
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const accentClass = type === 'gold' 
+                ? 'border-gold/60 bg-ocean-dark text-white' 
+                : 'border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl border shadow-xl backdrop-blur-md text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 ${accentClass}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        /**
+         * Thêm hoặc xóa một địa điểm khỏi Hành trình yêu thích
+         */
+        function toggleFavorite(id) {
+            const place = DESTINATIONS.find(d => d.id === id);
+            if (!place) return;
+
+            const index = favorites.indexOf(id);
+            if (index === -1) {
+                favorites.push(id);
+                showToast(`Đã lưu "${place.name}" vào hành trình yêu thích`, 'gold');
+            } else {
+                favorites.splice(index, 1);
+                showToast(`Đã gỡ "${place.name}" khỏi danh sách yêu thích`, 'neutral');
+            }
+
+            saveFavorites();
+        }
+
+        /**
+         * Cập nhật toàn bộ giao diện nút Yêu thích & Ngăn kéo danh sách
+         */
+        function updateFavoritesUI() {
+            const countBadge = document.getElementById('favorites-count');
+            if (countBadge) {
+                countBadge.textContent = favorites.length;
+            }
+
+            document.querySelectorAll('[data-fav-btn]').forEach(btn => {
+                const id = btn.getAttribute('data-fav-btn');
+                const isSaved = favorites.includes(id);
+                const labelEl = btn.querySelector('.fav-label');
+                const iconEl = btn.querySelector('svg');
+
+                if (isSaved) {
+                    btn.classList.add('bg-gold/15', 'border-gold', 'text-gold-dark', 'dark:text-gold-light');
+                    btn.classList.remove('border-stone-300', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-200');
+                    if (labelEl) labelEl.textContent = 'Đã lưu';
+                    if (iconEl) iconEl.classList.add('fill-gold', 'text-gold');
+                } else {
+                    btn.classList.remove('bg-gold/15', 'border-gold', 'text-gold-dark', 'dark:text-gold-light');
+                    btn.classList.add('border-stone-300', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-200');
+                    if (labelEl) labelEl.textContent = 'Lưu yêu thích';
+                    if (iconEl) iconEl.classList.remove('fill-gold', 'text-gold');
+                }
+            });
+
+            renderFavoritesDrawer();
+        }
+
+        /**
+         * Render danh sách bên trong Ngăn kéo Hành trình yêu thích
+         */
+        function renderFavoritesDrawer() {
+            const listEl = document.getElementById('favorites-list');
+            const footerEl = document.getElementById('favorites-footer');
+
+            if (favorites.length === 0) {
+                footerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-gold/10 text-gold flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl font-semibold text-ocean dark:text-white mb-2">Chưa có điểm đến nào</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Hãy nhấn vào biểu tượng đánh dấu tại mỗi kỳ quan để lưu giữ hành trình trong mơ của bạn.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+            listEl.innerHTML = favorites.map(id => {
+                const place = DESTINATIONS.find(d => d.id === id);
+                if (!place) return '';
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/90 border border-stone-200 dark:border-slate-700 shadow-sm flex items-start justify-between gap-4 transition-all hover:border-gold/60">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-serif text-xs font-bold text-gold">${place.number}</span>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400">${place.country} • ${place.continent}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-ocean dark:text-white leading-snug">${place.name}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                <strong class="text-slate-700 dark:text-slate-300">Mùa đẹp nhất:</strong> ${place.shortBestTime}
+                            </p>
+                            <div class="pt-1">
+                                <button type="button" onclick="openDetailModal('${place.id}'); closeFavoritesDrawer();"
+                                    class="text-xs font-semibold text-gold-dark dark:text-gold-light hover:underline">
+                                    Mở cẩm nang chi tiết →
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleFavorite('${place.id}')" aria-label="Xóa ${place.name}"
+                            class="p-2 rounded-full text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== HỆ THỐNG RÈM CHUYỂN CẢNH & CHẾ ĐỘ TRÌNH CHIẾU TỪNG TRANG ====================
+
+        /**
+         * Kích hoạt hiệu ứng Rèm Biên Tập (Curtain Page Wipe) khi chuyển trang
+         */
+        function triggerEditorialCurtain(pageIndex, onMidpointCallback) {
+            const curtainPrimary = document.getElementById('curtain-primary');
+            const curtainAccent = document.getElementById('curtain-accent');
+            const numEl = document.getElementById('curtain-number');
+            const titleEl = document.getElementById('curtain-title');
+            const subEl = document.getElementById('curtain-subtitle');
+
+            // Cập nhật thông tin hiển thị trên rèm
+            if (pageIndex === 0) {
+                subEl.textContent = 'Trang Bìa Ấn Phẩm';
+                numEl.textContent = '00 / 05';
+                titleEl.textContent = '5 Cảnh Đẹp Ngoạn Mục Nhất Thế Giới';
+            } else if (pageIndex >= 1 && pageIndex <= DESTINATIONS.length) {
+                const place = DESTINATIONS[pageIndex - 1];
+                subEl.textContent = `${place.country} • ${place.continent}`;
+                numEl.textContent = `${place.number} / 05`;
+                titleEl.textContent = place.name;
+            } else {
+                subEl.textContent = 'Góc Nhìn Toàn Cảnh';
+                numEl.textContent = '06 / 06';
+                titleEl.textContent = 'Bảng So Sánh & Tổng Kết Hành Trình';
+            }
+
+            // Đưa rèm về vị trí xuất phát bên trái
+            curtainPrimary.classList.add('curtain-instant-reset');
+            curtainAccent.classList.add('curtain-instant-reset');
+            curtainPrimary.classList.remove('curtain-enter', 'curtain-exit');
+            curtainAccent.classList.remove('curtain-enter', 'curtain-exit');
+
+            // Bắt buộc reflow để trình duyệt nhận trạng thái reset
+            void curtainPrimary.offsetWidth;
+
+            curtainPrimary.classList.remove('curtain-instant-reset');
+            curtainAccent.classList.remove('curtain-instant-reset');
+
+            // Kéo rèm che màn hình
+            curtainAccent.classList.add('curtain-enter');
+            curtainPrimary.classList.add('curtain-enter');
+
+            // Khi rèm phủ kín màn hình (~560ms), thực hiện đổi trang / cuộn trang
+            setTimeout(() => {
+                if (typeof onMidpointCallback === 'function') {
+                    onMidpointCallback();
+                }
+
+                // Kéo rèm mở sang bên phải
+                curtainPrimary.classList.remove('curtain-enter');
+                curtainAccent.classList.remove('curtain-enter');
+                curtainPrimary.classList.add('curtain-exit');
+                curtainAccent.classList.add('curtain-exit');
+            }, 580);
+        }
+
+        /**
+         * Render toàn bộ các trang Slide cho Chế độ Trình chiếu Từng Trang
+         */
+        function renderPresentationSlides() {
+            const stage = document.getElementById('presentation-stage');
+            const dotsContainer = document.getElementById('presentation-dots');
+
+            // Slide 0: Trang Bìa Hero
+            const coverSlideHtml = `
+                <div data-slide-index="0" class="presentation-slide is-active overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 z-0 bg-ocean-dark">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85"
+                             alt="Trang bìa 5 cảnh đẹp nhất thế giới"
+                             onerror="this.style.display='none'"
+                             class="ken-burns-bg w-full h-full object-cover object-center" />
+                        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-ocean-dark/60 to-slate-950/85"></div>
+                    </div>
+
+                    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white">
+                        <div class="slide-stagger stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/50 bg-slate-950/40 backdrop-blur-md mb-6">
+                            <span class="w-2 h-2 rounded-full bg-gold"></span>
+                            <span class="text-[11px] uppercase tracking-[0.28em] text-gold-light font-semibold">Trang Bìa • Ấn Phẩm Tương Tác</span>
+                        </div>
+                        <h1 class="slide-stagger stagger-2 font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-5">
+                            5 Cảnh Đẹp <span class="italic font-normal text-gold-light">Ngoạn Mục</span><br/>Nhất Thế Giới
+                        </h1>
+                        <p class="slide-stagger stagger-3 max-w-2xl mx-auto text-sm sm:text-lg text-stone-200/90 font-light leading-relaxed mb-8">
+                            Lăn chuột, vuốt màn hình hoặc dùng phím mũi tên để lật qua từng trang kỳ quan tuyệt mỹ của hành tinh.
+                        </p>
+                        <div class="slide-stagger stagger-4">
+                            <button type="button" onclick="goToSlide(1)"
+                                class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gold hover:bg-gold-light text-slate-950 font-semibold text-xs sm:text-sm uppercase tracking-[0.18em] shadow-xl transition-all hover:-translate-y-0.5">
+                                <span>Lật sang Trang 01: Vịnh Hạ Long</span>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Slides 1..5: 5 Kỳ quan
+            const destinationSlidesHtml = DESTINATIONS.map((place, idx) => {
+                const slideIdx = idx + 1;
+                const isSaved = favorites.includes(place.id);
+                return `
+                    <div data-slide-index="${slideIdx}" class="presentation-slide is-next overflow-y-auto lg:overflow-hidden flex items-center">
+                        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 pb-24 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+                            
+                            <!-- Khung ảnh lớn bên trái -->
+                            <div class="lg:col-span-7 slide-stagger stagger-1">
+                                <div class="relative rounded-3xl overflow-hidden shadow-editorial dark:shadow-editorial-dark border border-stone-200/80 dark:border-slate-800 aspect-[16/10] bg-ocean-dark">
+                                    <div class="absolute inset-0 z-0">${place.fallbackSvg}</div>
+                                    <img src="${place.imageUrl}" alt="${place.name}" onerror="this.style.display='none'"
+                                         class="ken-burns-bg relative z-10 w-full h-full object-cover object-center" />
+                                    <div class="absolute inset-3 rounded-2xl border border-white/25 z-20 pointer-events-none"></div>
+                                    <div class="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/70 backdrop-blur-md text-white text-xs font-mono">
+                                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                        <span>${place.coordinates}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nội dung biên tập bên phải -->
+                            <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+                                <div class="slide-stagger stagger-1 flex items-center justify-between border-b border-stone-200 dark:border-slate-800 pb-3">
+                                    <span class="font-serif text-4xl sm:text-5xl font-bold text-gold/40 leading-none">${place.number}</span>
+                                    <span class="px-3.5 py-1 rounded-full bg-ocean/10 dark:bg-gold/15 text-ocean dark:text-gold-light text-xs font-semibold uppercase tracking-[0.15em]">
+                                        ${place.country} • ${place.continent}
+                                    </span>
+                                </div>
+
+                                <div class="slide-stagger stagger-2">
+                                    <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-1.5">${place.highlightBadge}</p>
+                                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-ocean dark:text-white leading-tight">
+                                        ${place.name}
+                                    </h2>
+                                </div>
+
+                                <p class="slide-stagger stagger-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    ${place.summary}
+                                </p>
+
+                                <div class="slide-stagger stagger-3 p-3.5 rounded-2xl bg-white/90 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 text-xs sm:text-sm">
+                                    <span class="text-slate-400 uppercase tracking-wider text-[10px] font-bold block mb-0.5">Thời điểm lý tưởng</span>
+                                    <span class="font-semibold text-ocean dark:text-slate-100">${place.bestTime}</span>
+                                </div>
+
+                                <div class="slide-stagger stagger-4 pt-1 flex flex-wrap items-center gap-3">
+                                    <button type="button" onclick="openDetailModal('${place.id}')"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ocean hover:bg-ocean-light dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 text-xs font-semibold uppercase tracking-[0.15em] shadow-md transition-all">
+                                        <span>Xem cẩm nang</span>
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" data-fav-btn="${place.id}" onclick="toggleFavorite('${place.id}')"
+                                        class="inline-flex items-center gap-2 px-5 py-3 rounded-full border ${isSaved ? 'bg-gold/15 border-gold text-gold-dark dark:text-gold-light' : 'border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'} hover:border-gold text-xs font-semibold uppercase tracking-[0.12em] transition-all">
+                                        <svg class="w-4 h-4 ${isSaved ? 'fill-gold text-gold' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                                        </svg>
+                                        <span class="fav-label">${isSaved ? 'Đã lưu' : 'Lưu yêu thích'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Slide 6: Trang Tổng Kết & So Sánh Nhanh
+            const summarySlideHtml = `
+                <div data-slide-index="6" class="presentation-slide is-next overflow-y-auto flex items-center">
+                    <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 pb-28">
+                        <div class="slide-stagger stagger-1 text-center mb-8">
+                            <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold block mb-2">Chương Cuối • Tổng Hợp Hành Trình</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ocean dark:text-white">
+                                5 Tuyệt Tác <span class="italic font-normal text-gold">Thiên Nhiên</span>
+                            </h2>
+                        </div>
+
+                        <div class="slide-stagger stagger-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+                            ${DESTINATIONS.map((p, i) => `
+                                <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 shadow-sm flex flex-col justify-between hover:border-gold transition-all">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="font-serif text-xl font-bold text-gold">${p.number}</span>
+                                            <span class="text-[10px] uppercase tracking-wider text-slate-400">${p.continent}</span>
+                                        </div>
+                                        <h3 class="font-serif font-bold text-base text-ocean dark:text-white mb-1">${p.name}</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">${p.country} • ${p.shortBestTime}</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 pt-2 border-t border-stone-100 dark:border-slate-700">
+                                        <button type="button" onclick="goToSlide(${i + 1})" class="text-[11px] font-semibold text-ocean dark:text-gold-light hover:underline">Xem trang →</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="slide-stagger stagger-3 flex flex-wrap items-center justify-center gap-4">
+                            <button type="button" onclick="openFavoritesDrawer()"
+                                class="px-7 py-3.5 rounded-full bg-ocean dark:bg-gold text-white dark:text-slate-950 text-xs font-semibold uppercase tracking-[0.16em] shadow-lg transition-all">
+                                Mở hành trình yêu thích của bạn
+                            </button>
+                            <button type="button" onclick="goToSlide(0)"
+                                class="px-7 py-3.5 rounded-full border border-stone-300 dark:border-slate-700 hover:border-gold text-xs font-semibold uppercase tracking-[0.16em] text-ocean dark:text-slate-200 transition-all">
+                                Quay lại Trang Bìa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            stage.innerHTML = coverSlideHtml + destinationSlidesHtml + summarySlideHtml;
+
+            // Render thanh chấm điều hướng dọc bên phải
+            const slideTitles = [
+                '00. Trang Bìa',
+                ...DESTINATIONS.map(d => `${d.number}. ${d.name}`),
+                '06. Tổng Kết'
+            ];
+
+            dotsContainer.innerHTML = slideTitles.map((label, idx) => `
+                <button type="button" onclick="goToSlide(${idx})" aria-label="Chuyển tới ${label}"
+                    class="presentation-dot group flex items-center gap-2.5 focus:outline-none py-1">
+                    <span class="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200 px-2.5 py-1 rounded-full bg-slate-950/80 text-white text-[11px] font-medium whitespace-nowrap shadow-md pointer-events-none">
+                        ${label}
+                    </span>
+                    <span class="dot-indicator w-2.5 h-2.5 rounded-full border border-gold transition-all duration-300 ${idx === 0 ? 'bg-gold scale-125' : 'bg-transparent hover:bg-gold/50'}"></span>
+                </button>
+            `).join('');
+        }
+
+        /**
+         * Chuyển tới trang Slide cụ thể với hiệu ứng chuyển động mượt mà
+         */
+        function goToSlide(targetIndex) {
+            if (isTransitioning) return;
+            if (targetIndex < 0 || targetIndex >= TOTAL_SLIDES || targetIndex === currentSlideIndex) return;
+
+            const wrapper = document.getElementById('presentation-mode-wrapper');
+            const transitionStyle = wrapper.getAttribute('data-transition-style') || 'curtain';
+            const slides = document.querySelectorAll('.presentation-slide');
+
+            isTransitioning = true;
+
+            const applySlideClasses = () => {
+                slides.forEach((slide, idx) => {
+                    slide.classList.remove('is-active', 'is-prev', 'is-next');
+                    if (idx === targetIndex) {
+                        slide.classList.add('is-active');
+                    } else if (idx < targetIndex) {
+                        slide.classList.add('is-prev');
+                    } else {
+                        slide.classList.add('is-next');
+                    }
+                });
+
+                currentSlideIndex = targetIndex;
+                updateSlideControlsUI();
+            };
+
+            if (transitionStyle === 'curtain') {
+                triggerEditorialCurtain(targetIndex, () => {
+                    applySlideClasses();
+                });
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 1150);
+            } else {
+                applySlideClasses();
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 850);
+            }
+        }
+
+        /**
+         * Cập nhật bộ đếm số trang động, chấm điều hướng & nút Trang trước / Trang sau
+         */
+        function updateSlideControlsUI() {
+            const currentEl = document.getElementById('slide-counter-current');
+            const prevBtn = document.getElementById('prev-slide-btn');
+            const nextBtn = document.getElementById('next-slide-btn');
+
+            if (currentEl) {
+                currentEl.style.transform = 'translateY(-6px)';
+                currentEl.style.opacity = '0.3';
+                setTimeout(() => {
+                    currentEl.textContent = String(currentSlideIndex).padStart(2, '0');
+                    currentEl.style.transform = 'translateY(0)';
+                    currentEl.style.opacity = '1';
+                }, 160);
+            }
+
+            if (prevBtn) prevBtn.disabled = currentSlideIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentSlideIndex === TOTAL_SLIDES - 1;
+
+            document.querySelectorAll('.presentation-dot .dot-indicator').forEach((dot, idx) => {
+                if (idx === currentSlideIndex) {
+                    dot.classList.add('bg-gold', 'scale-125');
+                    dot.classList.remove('bg-transparent');
+                } else {
+                    dot.classList.remove('bg-gold', 'scale-125');
+                    dot.classList.add('bg-transparent');
+                }
+            });
+        }
+
+        /**
+         * Chuyển đổi giữa Chế độ Tạp chí Cuộn (Editorial Scroll) và Chế độ Trình chiếu Từng Trang
+         */
+        function setPresentationMode(enable) {
+            isPresentationMode = enable;
+            const scrollWrapper = document.getElementById('scroll-mode-wrapper');
+            const presWrapper = document.getElementById('presentation-mode-wrapper');
+            const modeLabel = document.getElementById('mode-toggle-label');
+            const modeBtn = document.getElementById('mode-toggle-btn');
+
+            if (enable) {
+                document.body.classList.add('presentation-active');
+                scrollWrapper.classList.add('hidden');
+                presWrapper.classList.remove('hidden');
+                modeLabel.textContent = 'Tạp chí cuộn';
+                modeBtn.classList.add('bg-gold', 'text-slate-950');
+                updateSlideControlsUI();
+                showToast('Đã bật Chế độ Trình chiếu Từng Trang • Dùng chuột, phím mũi tên hoặc vuốt', 'gold');
+            } else {
+                document.body.classList.remove('presentation-active');
+                presWrapper.classList.add('hidden');
+                scrollWrapper.classList.remove('hidden');
+                modeLabel.textContent = 'Trình chiếu trang';
+                modeBtn.classList.remove('bg-gold', 'text-slate-950');
+                showToast('Đã quay lại Chế độ Tạp chí Cuộn', 'neutral');
+            }
+        }
+
+        /**
+         * Render 5 kỳ quan theo bố cục xen kẽ trái - phải chuẩn tạp chí biên tập (Chế độ Cuộn)
+         */
+        function renderDestinations() {
+            const container = document.getElementById('destinations-container');
+
+            container.innerHTML = DESTINATIONS.map((place, index) => {
+                const isEven = index % 2 === 1;
+                const imageOrderClass = isEven ? 'lg:order-2' : 'lg:order-1';
+                const textOrderClass = isEven ? 'lg:order-1' : 'lg:order-2';
+
+                return `
+                    <article id="place-${index + 1}" class="reveal-section scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                        
+                        <!-- Cột Hình Ảnh Nghệ Thuật (7/12 cột trên Desktop) -->
+                        <div class="lg:col-span-7 ${imageOrderClass}">
+                            <div class="editorial-img-wrap relative rounded-3xl overflow-hidden shadow-editorial dark:shadow-editorial-dark border border-stone-200/80 dark:border-slate-800 aspect-[16/11] bg-ocean-dark group">
+                                <!-- Lớp nền SVG nghệ thuật tự động hiển thị nếu mất kết nối mạng -->
+                                <div class="absolute inset-0 z-0">
+                                    ${place.fallbackSvg}
+                                </div>
+
+                                <!-- Ảnh Unsplash độ phân giải cao -->
+                                <img src="${place.imageUrl}"
+                                     alt="${place.name}, ${place.country}"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'"
+                                     class="relative z-10 w-full h-full object-cover object-center" />
+
+                                <!-- Viền khung nội tuyến tinh tế -->
+                                <div class="absolute inset-3 sm:inset-4 z-20 rounded-2xl border border-white/25 pointer-events-none"></div>
+
+                                <!-- Nhãn tọa độ địa lý nổi bật -->
+                                <div class="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/65 backdrop-blur-md border border-white/15 text-white text-xs font-mono tracking-wider">
+                                    <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span>${place.coordinates}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cột Nội Dung Biên Tập (5/12 cột trên Desktop) -->
+                        <div class="lg:col-span-5 ${textOrderClass} relative space-y-6">
+                            <!-- Số thứ tự nghệ thuật khổ lớn -->
+                            <div class="flex items-center justify-between border-b border-stone-200 dark:border-slate-800 pb-4">
+                                <span class="font-serif text-5xl sm:text-6xl font-bold text-gold/30 dark:text-gold/25 select-none leading-none">${place.number}</span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ocean/10 dark:bg-gold/15 text-ocean dark:text-gold-light text-xs font-semibold uppercase tracking-[0.16em]">
+                                    ${place.country} • ${place.continent}
+                                </span>
+                            </div>
+
+                            <!-- Tiêu đề địa điểm -->
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">${place.highlightBadge}</p>
+                                <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-ocean dark:text-white leading-[1.15]">
+                                    ${place.name}
+                                </h2>
+                            </div>
+
+                            <!-- Đoạn dẫn & mô tả chiều sâu -->
+                            <div class="space-y-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                <p class="font-medium text-slate-800 dark:text-slate-100">${place.summary}</p>
+                                <p>${place.editorialStory}</p>
+                            </div>
+
+                            <!-- Thông tin thời điểm lý tưởng -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-stone-200/90 dark:border-slate-700/80 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-[0.16em] text-slate-400 font-semibold">Thời điểm lý tưởng nhất</span>
+                                    <span class="text-sm font-semibold text-ocean dark:text-slate-100">${place.bestTime}</span>
+                                </div>
+                            </div>
+
+                            <!-- Các nút hành động -->
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="openDetailModal('${place.id}')"
+                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ocean hover:bg-ocean-light dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 shadow-md hover:-translate-y-0.5">
+                                    <span>Xem chi tiết & Cẩm nang</span>
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </button>
+
+                                <button type="button" data-fav-btn="${place.id}" onclick="toggleFavorite('${place.id}')"
+                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-stone-300 dark:border-slate-700 hover:border-gold text-slate-700 dark:text-slate-200 text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-300">
+                                    <svg class="w-4 h-4 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                                    </svg>
+                                    <span class="fav-label">Lưu yêu thích</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Render Bảng So Sánh Nhanh 5 Kỳ Quan (có hỗ trợ lọc theo châu lục)
+         */
+        function renderComparisonTable(filterContinent = 'all') {
+            const tbody = document.getElementById('comparison-tbody');
+            const filtered = filterContinent === 'all' 
+                ? DESTINATIONS 
+                : DESTINATIONS.filter(d => d.continent === filterContinent);
+
+            tbody.innerHTML = filtered.map(place => `
+                <tr class="hover:bg-gold/5 dark:hover:bg-slate-800/50 transition-colors group">
+                    <td class="py-5 px-6">
+                        <div class="flex items-center gap-3">
+                            <span class="font-serif font-bold text-gold text-base">${place.number}</span>
+                            <div>
+                                <div class="font-serif font-bold text-base text-ocean dark:text-white group-hover:text-gold transition-colors">${place.name}</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">${place.country}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-5 px-5">
+                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                            ${place.continent}
+                        </span>
+                    </td>
+                    <td class="py-5 px-5 font-medium text-slate-700 dark:text-slate-200">
+                        ${place.shortBestTime}
+                    </td>
+                    <td class="py-5 px-5 text-slate-600 dark:text-slate-300 max-w-xs">
+                        ${place.signatureExp}
+                    </td>
+                    <td class="py-5 px-5 text-xs font-medium text-ocean dark:text-gold-light">
+                        ${place.difficulty}
+                    </td>
+                    <td class="py-5 px-6 text-right">
+                        <button type="button" onclick="openDetailModal('${place.id}')"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 dark:border-slate-700 hover:border-gold hover:bg-gold hover:text-slate-950 text-xs font-semibold text-ocean dark:text-slate-200 transition-all">
+                            <span>Cẩm nang</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Mở Modal Chi Tiết & Cẩm Nang Du Lịch Chuyên Sâu
+         */
+        function openDetailModal(id) {
+            const place = DESTINATIONS.find(d => d.id === id);
+            if (!place) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('detail-modal-content');
+            const isSaved = favorites.includes(place.id);
+
+            content.innerHTML = `
+                <!-- Ảnh tiêu đề Modal -->
+                <div class="relative h-64 sm:h-80 w-full bg-ocean-dark overflow-hidden">
+                    <div class="absolute inset-0 z-0">${place.fallbackSvg}</div>
+                    <img src="${place.imageUrl}" alt="${place.name}" onerror="this.style.display='none'"
+                         class="relative z-10 w-full h-full object-cover object-center" />
+                    <div class="absolute inset-0 z-20 bg-gradient-to-t from-slateNight via-slateNight/40 to-transparent"></div>
+                    
+                    <div class="absolute bottom-6 left-6 right-6 z-30 text-white">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-gold text-slate-950 text-[11px] font-bold uppercase tracking-widest">Kỳ quan ${place.number}</span>
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-medium">${place.country} • ${place.coordinates}</span>
+                        </div>
+                        <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl font-bold">${place.name}</h2>
+                    </div>
+                </div>
+
+                <!-- Thân nội dung Cẩm nang -->
+                <div class="p-6 sm:p-10 space-y-8">
+                    <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed font-serif italic border-l-2 border-gold pl-4">
+                        ${place.editorialStory}
+                    </p>
+
+                    <!-- Lưới 2 cột: Điểm nhấn & Khí hậu / Mẹo chuyên gia -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Điểm nhấn không thể bỏ lỡ -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-4">
+                            <h3 class="font-serif text-xl font-bold text-ocean dark:text-gold-light flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                <span>Điểm nhấn không thể bỏ lỡ</span>
+                            </h3>
+                            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                ${place.highlights.map(item => `
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Khí hậu & Mẹo du lịch -->
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-2xl bg-ocean/5 dark:bg-slate-800/70 border border-ocean/15 dark:border-slate-700">
+                                <h4 class="text-xs uppercase tracking-[0.18em] text-ocean dark:text-gold font-bold mb-2">Khí Hậu & Thời Tiết</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${place.climate}</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-gold/10 border border-gold/30">
+                                <h4 class="text-xs uppercase tracking-[0.18em] text-gold-dark dark:text-gold-light font-bold mb-2">Mẹo Du Lịch Từ Chuyên Gia</h4>
+                                <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${place.travelTips}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh hành động cuối Modal -->
+                    <div class="pt-4 border-t border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500 dark:text-slate-400">
+                            <strong>Thời điểm vàng:</strong> ${place.bestTime}
+                        </div>
+                        <button type="button" data-fav-btn="${place.id}" onclick="toggleFavorite('${place.id}')"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border ${isSaved ? 'bg-gold/15 border-gold text-gold-dark dark:text-gold-light' : 'border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'} hover:border-gold text-xs font-semibold uppercase tracking-[0.14em] transition-all">
+                            <svg class="w-4 h-4 ${isSaved ? 'fill-gold text-gold' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                            <span class="fav-label">${isSaved ? 'Đã lưu' : 'Lưu yêu thích'}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * Mở / Đóng Ngăn kéo Hành trình yêu thích
+         */
+        function openFavoritesDrawer() {
+            const drawer = document.getElementById('favorites-drawer');
+            drawer.classList.remove('hidden');
+        }
+
+        function closeFavoritesDrawer() {
+            const drawer = document.getElementById('favorites-drawer');
+            drawer.classList.add('hidden');
+        }
+
+        /**
+         * Sao chép tóm tắt hành trình yêu thích vào Clipboard (sử dụng document.execCommand('copy') tương thích mọi iFrame)
+         */
+        function copyItineraryToClipboard() {
+            if (favorites.length === 0) return;
+
+            const savedPlaces = favorites
+                .map(id => DESTINATIONS.find(d => d.id === id))
+                .filter(Boolean);
+
+            const textLines = [
+                '✨ HÀNH TRÌNH KHÁM PHÁ KỲ QUAN THẾ GIỚI CỦA TÔI ✨',
+                '--------------------------------------------------',
+                ...savedPlaces.map((p, idx) => `${idx + 1}. ${p.name} (${p.country})\n   • Thời điểm đẹp nhất: ${p.bestTime}\n   • Trải nghiệm nổi bật: ${p.signatureExp}`),
+                '--------------------------------------------------',
+                'Nguồn: Tạp Chí Du Lịch Kỳ Quan Thế Giới'
+            ].join('\n');
+
+            try {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textLines;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.left = '-9999px';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+
+                showToast('Đã sao chép lịch trình vào bộ nhớ tạm!', 'gold');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng thử lại.', 'neutral');
+            }
+        }
+
+        /**
+         * Quản lý chế độ Sáng / Tối (Dark Mode) mượt mà
+         */
+        function initTheme() {
+            const htmlEl = document.documentElement;
+            let savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem('ky_quan_theme');
+            } catch (e) {}
+
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            } else {
+                htmlEl.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            try {
+                localStorage.setItem('ky_quan_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            showToast(isDark ? 'Đã chuyển sang Chế độ Tối sang trọng' : 'Đã chuyển sang Chế độ Sáng kem ấm', 'neutral');
+        }
+
+        /**
+         * Kích hoạt hiệu ứng xuất hiện mượt mà khi cuộn trang (IntersectionObserver) & Thanh tiến trình đọc
+         */
+        function initScrollRevealAndProgress() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+            const progressBar = document.getElementById('reading-progress-bar');
+            window.addEventListener('scroll', () => {
+                if (isPresentationMode) return;
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                progressBar.style.width = `${percent}%`;
+            }, { passive: true });
+        }
+
+        /**
+         * Khởi tạo điều hướng bàn phím, lăn chuột (Mouse Wheel) và vuốt cảm ứng (Touch Swipe) cho Chế độ Trình chiếu
+         */
+        function initPresentationNavigation() {
+            let wheelLock = false;
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            const isModalOpen = () => {
+                const detailOpen = !document.getElementById('detail-modal').classList.contains('hidden');
+                const favOpen = !document.getElementById('favorites-drawer').classList.contains('hidden');
+                return detailOpen || favOpen;
+            };
+
+            // Lăn chuột thông minh với debounce
+            window.addEventListener('wheel', (e) => {
+                if (!isPresentationMode || isModalOpen() || wheelLock || isTransitioning) return;
+                if (Math.abs(e.deltaY) < 28) return;
+
+                wheelLock = true;
+                if (e.deltaY > 0) {
+                    goToSlide(currentSlideIndex + 1);
+                } else {
+                    goToSlide(currentSlideIndex - 1);
+                }
+
+                setTimeout(() => {
+                    wheelLock = false;
+                }, 900);
+            }, { passive: true });
+
+            // Vuốt cảm ứng trên thiết bị di động / tablet
+            window.addEventListener('touchstart', (e) => {
+                if (!isPresentationMode || isModalOpen()) return;
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            window.addEventListener('touchend', (e) => {
+                if (!isPresentationMode || isModalOpen() || isTransitioning) return;
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+
+                // Ưu tiên vuốt ngang hoặc vuốt dọc dứt khoát
+                if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) goToSlide(currentSlideIndex + 1);
+                    else goToSlide(currentSlideIndex - 1);
+                } else if (Math.abs(diffY) > 70 && Math.abs(diffY) > Math.abs(diffX)) {
+                    if (diffY < 0) goToSlide(currentSlideIndex + 1);
+                    else goToSlide(currentSlideIndex - 1);
+                }
+            }, { passive: true });
+
+            // Phím mũi tên & ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDetailModal();
+                    closeFavoritesDrawer();
+                    return;
+                }
+
+                if (!isPresentationMode || isModalOpen()) return;
+
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    goToSlide(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    goToSlide(currentSlideIndex - 1);
+                }
+            });
+        }
+
+        // ==================== KHỞI TẠO TOÀN BỘ ỨNG DỤNG ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadFavorites();
+            renderDestinations();
+            renderPresentationSlides();
+            renderComparisonTable('all');
+            updateFavoritesUI();
+            initScrollRevealAndProgress();
+            initPresentationNavigation();
+
+            // Chuyển đổi Chế độ Tạp chí Cuộn <-> Trình chiếu Từng Trang
+            document.getElementById('mode-toggle-btn').addEventListener('click', () => {
+                setPresentationMode(!isPresentationMode);
+            });
+            document.getElementById('hero-start-presentation-btn').addEventListener('click', () => {
+                setPresentationMode(true);
+                setTimeout(() => goToSlide(1), 250);
+            });
+
+            // Điều hướng thông minh từ Navbar & Liên kết mục lục (hoạt động mượt ở cả 2 chế độ)
+            document.querySelectorAll('.editorial-jump-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const pageAttr = link.getAttribute('data-nav-page');
+                    const href = link.getAttribute('href');
+                    if (pageAttr === null) return;
+
+                    e.preventDefault();
+                    const pageIdx = parseInt(pageAttr, 10);
+
+                    if (isPresentationMode) {
+                        goToSlide(pageIdx);
+                    } else {
+                        const targetEl = document.querySelector(href);
+                        if (targetEl) {
+                            triggerEditorialCurtain(pageIdx, () => {
+                                targetEl.scrollIntoView({ behavior: 'instant' });
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Bộ chọn kiểu hiệu ứng chuyển trang (Màn kéo / Thu phóng / Lật 3D)
+            document.querySelectorAll('.transition-style-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const style = btn.getAttribute('data-style');
+                    document.getElementById('presentation-mode-wrapper').setAttribute('data-transition-style', style);
+
+                    document.querySelectorAll('.transition-style-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-ocean', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+                        b.classList.add('text-slate-600', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-ocean', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+                    const styleNames = {
+                        curtain: 'Màn kéo Biên tập',
+                        zoom: 'Thu phóng Điện ảnh',
+                        flip3d: 'Lật trang Tạp chí 3D'
+                    };
+                    showToast(`Đã chọn hiệu ứng: ${styleNames[style]}`, 'gold');
+                });
+            });
+
+            // Nút Trang trước / Trang sau trong Chế độ Trình chiếu
+            document.getElementById('prev-slide-btn').addEventListener('click', () => goToSlide(currentSlideIndex - 1));
+            document.getElementById('next-slide-btn').addEventListener('click', () => goToSlide(currentSlideIndex + 1));
+
+            // Sự kiện chuyển đổi Sáng / Tối
+            document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+
+            // Sự kiện mở/đóng Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Sự kiện Modal Chi Tiết
+            document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
+            document.getElementById('detail-modal-backdrop').addEventListener('click', closeDetailModal);
+
+            // Sự kiện Ngăn kéo Hành trình yêu thích
+            document.getElementById('open-favorites-btn').addEventListener('click', openFavoritesDrawer);
+            document.getElementById('close-favorites-btn').addEventListener('click', closeFavoritesDrawer);
+            document.getElementById('favorites-backdrop').addEventListener('click', closeFavoritesDrawer);
+            document.getElementById('copy-itinerary-btn').addEventListener('click', copyItineraryToClipboard);
+            document.getElementById('clear-favorites-btn').addEventListener('click', () => {
+                favorites = [];
+                saveFavorites();
+                showToast('Đã xóa toàn bộ danh sách yêu thích', 'neutral');
+            });
+
+            // Sự kiện lọc bảng so sánh theo châu lục
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-ocean', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+                        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-ocean', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+
+                    renderComparisonTable(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // Nút cuộn nhanh lên đầu trang
+            document.getElementById('scroll-top-btn').addEventListener('click', () => {
+                triggerEditorialCurtain(0, () => {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
